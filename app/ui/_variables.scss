@@ -1,0 +1,18 @@
+@use "sass:map";
+
+$colors: (
+  primary: #1976d2,
+  secondary: #ff6f61,
+  black: #000,
+  white: #fff,
+);
+
+$border-radius: 12px;
+$box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+$transition-speed: 0.3s;
+
+$breakpoints: (
+  mobile: 600px,
+  tablet: 900px,
+  desktop: 1200px,
+);

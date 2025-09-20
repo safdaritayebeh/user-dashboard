@@ -1,0 +1,100 @@
+@use "sass:color";
+@use "sass:map";
+@use "../ui" as *;
+
+:root {
+  --btn-padding-y: 0.25rem;
+  --btn-padding-x: 0.75rem;
+  --btn-font-size: 0.75rem;
+  --btn-radius: #{$border-radius};
+}
+
+.cardWrapper {
+  box-shadow: $box-shadow;
+  border-radius: $border-radius;
+  overflow: hidden;
+  display: grid;
+  gap: rem(12);
+  padding: rem(12);
+  border-bottom: 2px solid map.get($colors, primary);
+  background-color: map.get($colors, white);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px) scale(1.03) rotateZ(-0.5deg);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    border-color: color.scale(map.get($colors, primary), $lightness: -10%);
+  }
+
+  &:active {
+    transform: translateY(0px) scale(0.98) rotateZ(0deg);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .cardHeader {
+    display: flex;
+    align-items: center;
+    gap: rem(8);
+
+    h6 {
+      font-size: clamp(rem(14), 2vw, rem(16));
+      font-weight: 700;
+      color: map.get($colors, black);
+    }
+
+    @include respond-to(mobile) {
+      flex-direction: row;
+      text-align: center;
+    }
+  }
+
+  .dialogContent,
+  .infoContainer {
+    display: grid;
+    gap: rem(6);
+
+    :is(.info, .infoDetails) {
+      @extend %info;
+    }
+  }
+
+  .showMore {
+    display: flex;
+    justify-content: center;
+    padding: rem(8);
+  }
+
+  .showMoreBtn {
+    display: inline-block;
+    background-color: map.get($colors, white);
+    border: 1px solid map.get($colors, primary);
+    color: map.get($colors, primary);
+    padding: var(--btn-padding-y) var(--btn-padding-x);
+    border-radius: var(--btn-radius);
+    font-size: var(--btn-font-size);
+    font-weight: 500;
+    text-transform: capitalize;
+    cursor: pointer;
+    transition: background-color $transition-speed ease,
+      color $transition-speed ease, transform 0.2s ease;
+
+    &:hover {
+      background-color: color.scale(
+        map.get($colors, primary),
+        $lightness: -15%
+      );
+      color: map.get($colors, white);
+      transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid
+        color.scale(map.get($colors, primary), $lightness: -25%);
+      outline-offset: 2px;
+    }
+  }
+
+  :where(.info, .infoDetails, .showMoreBtn) {
+    margin: 0;
+  }
+}

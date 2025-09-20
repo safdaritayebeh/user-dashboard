@@ -1,0 +1,29 @@
+@use "sass:color";
+@use "sass:map";
+@use "./ui"as *;
+
+
+.container {
+  padding: rem(24);
+  min-height: 100vh;
+
+  h2 {
+    font: italic bold rem(24) Arial, sans-serif;
+    margin-block-end: rem(12);
+    color: map.get($colors, black);
+  }
+
+  .link {
+    display: inline-block;
+    background-color: map.get($colors, primary);
+    color: map.get($colors, white);
+    padding: rem(12);
+    border-radius: $border-radius;
+    box-shadow: $box-shadow;
+    transition: background-color $transition-speed;
+
+    &:hover {
+      background-color: color.adjust(map.get($colors, primary), $lightness: -10%);
+    }
+  }
+}
